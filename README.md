@@ -33,7 +33,7 @@ Link previews on X and Telegram need that absolute URL to show the share image.
 |---|---|
 | Switches: betting work, GMGN referral row, Telegram/X/Discord handles | `src/config.ts` |
 | Clips (views, subject, note, X link, featured or "more cuts") | `src/data/clips.ts` |
-| Client list (section not built yet) | `src/data/clients.ts` |
+| Client list (name, optional metadata on the right) | `src/data/clients.ts` |
 | Hero caption lines in the phone | `src/captions.ts` |
 | Process steps and the turnaround note | `index.html`, the `V3 PROCESS` section |
 | Copy everywhere else | `index.html` |
@@ -41,8 +41,11 @@ Link previews on X and Telegram need that absolute URL to show the share image.
 
 ### Common changes
 
-- **Hide or show the gambling clips:** set `SHOW_BETTING_WORK` in `src/config.ts`. Kickwin,
-  the gaming platform launch and MitchJonez disappear and the rest renumber.
+- **Hide or show the gambling work:** set `SHOW_BETTING_WORK` in `src/config.ts`. Kickwin,
+  the gaming platform launch and MitchJonez disappear from Work, Kickwin and MitchJonez
+  from Clients, and everything renumbers.
+- **Add a client:** add `{ name: '...' }` to `src/data/clients.ts`, with an optional
+  `meta` (e.g. `'12 clips'`) for the mono note on the right.
 - **Show the "Trade on GMGN" row:** set `SHOW_GMGN_REF = true`.
 - **Add a clip:** add an entry to `clips` in `src/data/clips.ts`. Set `featured: true` to put
   it in the main list, otherwise it goes behind "Show N more". If the post's video is square
@@ -69,7 +72,7 @@ src/work.ts           "Show N more"
 src/process.ts        the timeline playhead (pinned on desktop), loaded after page load
 src/contact.ts        Discord copy button; decides 3D mug vs static image
 src/mug/scene.ts      Three.js mug, its own chunk, only fetched near Contact
-src/render/*.ts       build-time HTML for Work and the GMGN row
+src/render/*.ts       build-time HTML for Work, Clients and the GMGN row
 src/styles/           tokens, base, one file per section
 public/               fonts, avatar, og.png, mug-fallback.svg, robots.txt
 assets-src/           original avatar (not deployed)
@@ -90,7 +93,7 @@ assets-src/           original avatar (not deployed)
 
 ## Open items
 
-- Clients section: waiting on client details (`src/data/clients.ts` has the list from the
-  brief). The nav link is hidden until it exists.
+- Clients without metadata (Reinbow, Clipur.com, Vyro, Clipify, Lumina, Clipping Agency):
+  add clip counts or top views in `src/data/clients.ts` if you want them shown.
 - Turnaround "24 to 48 hours" in Process: confirm with Dev Cy (marked `TODO` in `index.html`).
 - Real domain: see Deploy.

@@ -1,0 +1,97 @@
+/* ============ A1 CLIENTS: back on paper ============
+   A credits roll in big condensed type, mono metadata on the right, thin fur
+   rules between rows. Hover or tap: the name slides 8px and a cut mark shows. */
+
+.clients {
+  position: relative;
+  padding: 88px var(--margin) 80px;
+}
+.clients .cutmark { z-index: 3; }
+
+.clients__track { margin-bottom: 22px; }
+
+.clients__title {
+  font-size: 19vw;
+  line-height: .84;
+}
+.clients__title .line { display: block; overflow: hidden; padding-top: .04em; margin-top: -.04em; white-space: nowrap; }
+.clients__title .line > span { display: inline-block; }
+.clients__title .line--indent { padding-left: .55em; }
+
+.clients__list {
+  margin-top: 40px;
+  border-top: 1px solid var(--fur);
+}
+
+.client {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 12px 0 10px;
+  border-bottom: 1px solid var(--fur);
+}
+.client__no { color: var(--fur-dark); }
+.client__name {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-stretch: 66%;
+  font-size: min(11vw, 56px);
+  line-height: .95;
+  text-transform: uppercase;
+  text-wrap: balance; /* on phones a long name wraps; it is never cut off */
+  transition: transform .3s var(--ease-out);
+}
+/* phones: metadata on its own line under the name, so the name gets the full width */
+.client__meta {
+  grid-column: 2;
+  color: var(--fur-dark);
+  white-space: nowrap;
+}
+/* the brief asks for --fur here; at 2.9:1 on paper it fails AA even as large
+   text, so it uses the darker fur */
+.client--more .client__name { color: var(--fur-dark); }
+
+/* cut mark: an ink in-point flag beside the name (red is spent elsewhere) */
+.client::after {
+  content: '';
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  margin-top: -5px;
+  border-block: 5px solid transparent;
+  border-left: 6px solid var(--ink);
+  opacity: 0;
+  transition: opacity .2s;
+}
+/* :hover covers mouse and tap (mobile browsers apply it on tap) */
+.client:hover .client__name { transform: translateX(8px); }
+.client:hover::after { opacity: 1; }
+
+@media (min-width: 768px) {
+  .clients { padding-top: 128px; padding-bottom: 112px; }
+  .clients__title { font-size: 15vw; }
+  .clients__list { margin-top: 56px; }
+  .client { grid-template-columns: 48px minmax(0, 1fr) auto; padding: 14px 0 12px; }
+  .client__name { white-space: nowrap; }
+  .client__meta { grid-column: 3; text-align: right; }
+  .client::after { left: 44px; }
+  .client__name { font-size: min(8vw, 80px); }
+}
+
+@media (min-width: 1100px) {
+  .clients { padding-top: 168px; padding-bottom: 128px; }
+  .clients__track { top: 172px; }
+  .clients__title { font-size: min(11vw, 220px); }
+  /* break the grid: the list sits offset from the headline, like a credit roll */
+  .clients__list { margin-left: calc((100vw - 2 * var(--margin)) / 12); }
+  .client__name { font-size: clamp(56px, 5.6vw, 104px); }
+  .client:hover .client__name { transform: translateX(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client:hover .client__name { transform: none; }
+}

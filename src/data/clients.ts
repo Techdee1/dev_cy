@@ -17,6 +17,11 @@ export const clients: Client[] = [
   { name: 'Derive', meta: 'Top cut 8K' },
   { name: 'SPECS', meta: 'Top cut 11.8K' },
   { name: 'When Shift Happens', meta: 'Podcast' },
+  { name: 'Clipur.com' },
+  { name: 'Vyro' },
+  { name: 'Clipify' },
+  { name: 'Lumina' },
+  { name: 'Clipping Agency' },
 ];
 
 export function visibleClients(): Client[] {

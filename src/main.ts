@@ -3,6 +3,7 @@ import './styles/base.css';
 import './styles/sections/nav.css';
 import './styles/sections/hero.css';
 import './styles/sections/work.css';
+import './styles/sections/clients.css';
 import './styles/sections/process.css';
 import './styles/sections/contact.css';
 

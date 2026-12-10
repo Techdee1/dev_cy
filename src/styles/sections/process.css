@@ -3,6 +3,7 @@
 .process {
   position: relative;
   background: var(--paper);
+  border-top: 1px solid var(--ink); /* paper meets paper after Clients: the splice needs a line */
 }
 
 /* splice marker on the ink/paper seam (shares .cutmark from work.css) */

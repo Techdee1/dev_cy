@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import { renderWork } from './src/render/work.ts';
 import { renderGmgnRef } from './src/render/contact.ts';
+import { renderClients } from './src/render/clients.ts';
 
 // Renders data-driven sections into index.html at build (and on each dev request),
 // so content is real HTML: no JS needed to read it, nothing shifts when JS boots.
@@ -9,7 +10,8 @@ function renderSections(): Plugin {
   return {
     name: 'devcy-render-sections',
     transformIndexHtml(html) {
-      return html.replace('<!--@work-->', renderWork()).replace('<!--@gmgn-ref-->', renderGmgnRef());
+      return html.replace('<!--@work-->', renderWork()).replace('<!--@gmgn-ref-->', renderGmgnRef())
+        .replace('<!--@clients-->', renderClients());
     },
   };
 }
