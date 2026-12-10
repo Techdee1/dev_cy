@@ -1,0 +1,75 @@
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-var.woff2') format('woff2-variations'),
+       url('/fonts/archivo-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-var.woff2') format('woff2-variations'),
+       url('/fonts/jetbrains-mono-var.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Metric-matched fallbacks so the swap doesn't shove the layout around.
+   Measured against the real files (canvas text metrics, weight 500):
+   Archivo is Arial's width to 0.1%; JetBrains Mono is Courier New's width
+   exactly (both 0.6em advance) but taller. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 100%;
+  ascent-override: 88%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('Liberation Mono'), local('Cousine'), local('Droid Sans Mono');
+  size-adjust: 100%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* palette, sampled from the avatar */
+  --paper: #EEE6D3;
+  --paper-2: #E4D9C1;
+  --ink: #181616;
+  --ink-2: #2E2623;
+  --gm: #ECBD35;
+  --gm-bright: #FDD30B;
+  --fur: #AD7C56;      /* rules and large details only: fails AA as small text on paper */
+  --fur-dark: #774D36; /* small text on paper */
+  --cut: #F82820;      /* marker colour. cut marks, REC, annotations. nothing else */
+
+  --f-display: 'Archivo', 'Archivo Fallback', 'Arial Narrow', sans-serif;
+  --f-body: 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --stretch-display: 64%;
+
+  /* layout */
+  --gutter: 16px;
+  --margin: 16px;       /* outer page margin; grows into a slate margin on desktop */
+  --nav-h: 56px;
+  --max: 1680px;
+
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 24px; --margin: 40px; }
+}
+
+@media (min-width: 1100px) {
+  :root { --margin: clamp(72px, 6vw, 120px); --nav-h: 64px; }
+}

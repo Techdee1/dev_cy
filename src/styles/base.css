@@ -1,0 +1,223 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* things hang off the edge on purpose. clip, not hidden: no scroll container, sticky still works */
+main { overflow-x: clip; }
+
+@media (min-width: 1100px) { body { font-size: 18px; } }
+
+/* film grain + the faintest paper vignette. fixed, never interactive */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  /* feTurbulence noise, under 1KB instead of a 50KB png */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: .13;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(119, 77, 54, .07) 100%);
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+::selection { background: var(--gm); color: var(--ink); }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--gm);
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  left: 12px; top: 12px;
+  z-index: 200;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  transform: translateY(-200%);
+}
+.skip:focus-visible { transform: none; }
+
+/* ---------- type primitives ---------- */
+
+.display {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-stretch: var(--stretch-display);
+  text-transform: uppercase;
+  line-height: .86;
+  letter-spacing: -.005em;
+}
+
+.mono {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  line-height: 1.5;
+}
+@media (min-width: 768px) { .mono { font-size: 12px; } }
+
+/* ---------- shared editor furniture ---------- */
+
+/* NLE-style track header. decorative, so aria-hidden in markup */
+.track {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--fur-dark);
+}
+.track b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 18px;
+  padding: 0 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+.track::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--fur);
+}
+
+@media (min-width: 1100px) {
+  .track {
+    position: absolute;
+    left: calc(var(--margin) / 2 - 9px);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    flex-direction: row-reverse;
+  }
+  .track b { min-width: 18px; height: auto; padding: 4px 0; }
+  .track::after { width: 1px; height: 56px; }
+}
+
+/* hand-drawn editor's notes. paths use pathLength="1" so drawing is a 0..1 dash */
+.annot { position: relative; display: inline-block; white-space: nowrap; }
+.annot__svg {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  overflow: visible;
+  color: var(--cut);
+}
+.annot__svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.annot__svg path + path { transition-delay: .45s; }
+.annot.is-drawn .annot__svg path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .6s cubic-bezier(.6, .05, .3, 1);
+}
+.annot.is-drawn .annot__svg path + path { transition-delay: .5s; transition-duration: .3s; }
+
+/* fixed scroll timecode */
+.tc {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 7px 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.tc span { color: var(--gm); }
+
+/* Every ticking readout is a fixed-size, contained box: rewriting its text
+   every frame must never trigger layout outside it. */
+[data-timecode],
+.phone__tc {
+  display: inline-block;
+  inline-size: 11ch;
+  block-size: 1lh;
+  contain: strict;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.phone__tc { inline-size: 8ch; text-align: right; }
+@media (min-width: 1100px) { .tc { left: 20px; bottom: 20px; padding: 6px 9px 5px; font-size: 12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

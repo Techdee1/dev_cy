@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="A yellow GM coffee mug">
+  <!-- static stand-in for the 3D mug: same flat-shaded, low-poly read -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9" opacity=".75">
+    <path d="M150 112c-16-22 14-38 0-62" opacity=".55"/>
+    <path d="M196 104c-18-26 16-44 0-72" opacity=".8"/>
+    <path d="M240 112c-14-20 12-34 0-56" opacity=".5"/>
+  </g>
+  <!-- handle -->
+  <path d="M290 178c58-6 72 34 62 66-10 34-44 46-74 40l4-28c22 4 40-4 44-22 5-22-8-34-38-30z" fill="#C99A22"/>
+  <path d="M292 190c40-4 52 22 46 46" fill="none" stroke="#ECBD35" stroke-width="10" stroke-linejoin="bevel"/>
+  <!-- body facets, light from upper left -->
+  <path d="M96 140h31l9 220h-26z" fill="#F4CB52"/>
+  <path d="M127 140h44l3 220h-38z" fill="#ECBD35"/>
+  <path d="M171 140h48l-2 220h-43z" fill="#E4B42C"/>
+  <path d="M219 140h45l-8 220h-39z" fill="#D9A926"/>
+  <path d="M264 140h40l-18 220h-30z" fill="#C99A22"/>
+  <path d="M96 140l14 220h176l18-220" fill="none" stroke="#181616" stroke-width="0" />
+  <!-- rim and coffee -->
+  <ellipse cx="200" cy="140" rx="104" ry="24" fill="#ECBD35"/>
+  <ellipse cx="200" cy="141" rx="92" ry="18" fill="#3A2418"/>
+  <path d="M110 360c40 12 136 12 176 0" fill="none" stroke="#A9811B" stroke-width="4"/>
+  <!-- label -->
+  <text x="196" y="292" text-anchor="middle" font-family="Archivo, 'Arial Narrow', 'Arial Black', Arial, sans-serif" font-weight="900" font-stretch="condensed" font-size="104" fill="#181616" letter-spacing="-2">GM</text>
+</svg>
